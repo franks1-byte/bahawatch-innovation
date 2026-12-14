@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BahaWatch — Community Flood Early Warning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="logo">Baha<span>Watch</span></div>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#demo">Live demo</a>
+      <a href="#model">Business model</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="pill">Innovation project · SDG 11 Sustainable Cities · SDG 13 Climate Action</p>
+    <h1>Know the river is rising <em>before</em> the water reaches your street.</h1>
+    <p class="lead">BahaWatch is a low-cost network of solar-powered river sensors that sends barangay-level flood alerts by SMS — no smartphone or data plan needed.</p>
+    <div class="stats">
+      <div><b>₱4,800</b><span>target cost per sensor node</span></div>
+      <div><b>30–90 min</b><span>goal for extra warning time</span></div>
+      <div><b>SMS</b><span>works on any basic phone</span></div>
+    </div>
+  </section>
+
+  <section id="problem" class="block">
+    <h2>The problem</h2>
+    <div class="cards three">
+      <article><h3>Floods move fast</h3><p>River towns like Cagayan de Oro learned during Typhoon Sendong (2011) that flash floods can rise within hours, often at night.</p></article>
+      <article><h3>Warnings are too broad</h3><p>City-wide alerts don't tell a family whether <em>their</em> street is at risk, so many people wait too long to move.</p></article>
+      <article><h3>Big systems cost a lot</h3><p>Professional river gauges are expensive, so upstream areas often have few or none.</p></article>
+    </div>
+  </section>
+
+  <section id="solution" class="block alt">
+    <h2>How BahaWatch works</h2>
+    <ol class="steps">
+      <li><b>Sense</b><span>An ultrasonic sensor on a bridge measures the water level every minute. A rain gauge measures rainfall.</span></li>
+      <li><b>Send</b><span>An ESP32 board sends readings over LoRa radio to a barangay hub. Solar panel + battery keep it running in a blackout.</span></li>
+      <li><b>Predict</b><span>The hub checks how fast the water rises and estimates when it will reach the danger line.</span></li>
+      <li><b>Alert</b><span>Residents subscribed to that barangay get an SMS in Bisaya, Filipino or English, with the nearest evacuation center.</span></li>
+    </ol>
+  </section>
+
+  <section id="demo" class="block">
+    <h2>Live demo (simulated sensor)</h2>
+    <p class="muted">Move the rainfall slider and watch the river level and alert status change. Data is simulated for the pitch.</p>
+    <div class="demo">
+      <div class="panel">
+        <label>Rainfall: <b id="rainLabel">8</b> mm/hr</label>
+        <input id="rain" type="range" min="0" max="80" value="8">
+        <div class="preset-row">
+          <button data-rain="0">Clear</button>
+          <button data-rain="25">Moderate</button>
+          <button data-rain="45">Heavy</button>
+          <button data-rain="75">Typhoon</button>
+        </div>
+        <div id="status" class="status normal">
+          <span id="statusTitle">NORMAL</span>
+          <small id="statusText">River level is safe.</small>
+        </div>
+        <div class="readout">
+          <div><span>Water level</span><b id="level">0.0 m</b></div>
+          <div><span>Rising at</span><b id="rate">0.00 m/hr</b></div>
+          <div><span>Danger line in</span><b id="eta">—</b></div>
+        </div>
+        <div class="sms" id="sms" hidden>
+          <small>SMS preview</small>
+          <p id="smsText"></p>
+        </div>
+      </div>
+      <canvas id="chart" width="720" height="360" aria-label="River level chart"></canvas>
+    </div>
+  </section>
+
+  <section id="model" class="block alt">
+    <h2>Business model</h2>
+    <div class="cards three">
+      <article><h3>Who pays</h3><p>LGUs and barangay DRRM offices buy sensor kits from their disaster-risk budget. Residents get alerts for free.</p></article>
+      <article><h3>Revenue</h3><p>One-time kit sale plus a yearly subscription for the dashboard, SMS credits and maintenance.</p></article>
+      <article><h3>Partners</h3><p>Universities for building and testing, telcos for bulk SMS, and NGOs for training volunteers.</p></article>
+    </div>
+    <table class="costs">
+      <caption>Estimated cost per sensor node</caption>
+      <thead><tr><th>Part</th><th>Est. cost (PHP)</th></tr></thead>
+      <tbody id="costBody"></tbody>
+      <tfoot><tr><th>Total</th><th id="costTotal"></th></tr></tfoot>
+    </table>
+    <p class="muted small">Prices are rough planning estimates and should be checked with local suppliers.</p>
+  </section>
+
+  <section id="roadmap" class="block">
+    <h2>Roadmap</h2>
+    <div class="timeline">
+      <div><b>Phase 1</b><span>Build 1 prototype, test on a campus drainage canal.</span></div>
+      <div><b>Phase 2</b><span>Pilot 3 nodes with one riverside barangay for one rainy season.</span></div>
+      <div><b>Phase 3</b><span>Add rise-rate prediction, multilingual SMS, and a public map.</span></div>
+      <div><b>Phase 4</b><span>Offer kits to other LGUs in Northern Mindanao.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BahaWatch — innovation concept by John Francis, BSCE, Liceo de Cagayan University.</p>
+    <p class="small">Demo data is simulated. This is a student concept, not an official warning system.</p>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>
